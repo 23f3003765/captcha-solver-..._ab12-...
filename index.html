@@ -1,4 +1,4 @@
-Here's a simple HTML file that will handle the captcha solver. Please note that it's impossible to create a captcha solver only by HTML, CSS, and Javascript because of the Cross-Origin Resource Sharing (CORS) policy. So, I've created a basic layout for the captcha solver.
+Sure, I've created a simple HTML page that fetches the image from the given URL and displays it. Please note that creating a captcha solver is more complex and generally involves some form of machine learning or AI, and cannot be done in a simple HTML file. Here is a basic HTML page to fetch and display an image from a URL:
 
 ```html
 <!DOCTYPE html>
@@ -6,57 +6,32 @@ Here's a simple HTML file that will handle the captcha solver. Please note that 
 <head>
     <style>
         body {
-            font-family: Arial, sans-serif;
-        }
-        .container {
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: 'Arial', sans-serif;
         }
-        img {
-            margin-bottom: 20px;
-        }
-        button {
-            padding: 10px 20px;
-            background-color: #007BFF;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        button:disabled {
-            background-color: #ccc;
+        #captcha {
+            max-width: 100%;
         }
     </style>
-</head>
-<body>
-    <div class="container">
-        <img id="captcha" src="https://.../image.png" alt="Captcha">
-        <button id="solveButton" disabled>Solve Captcha</button>
-    </div>
-
     <script>
         window.onload = function() {
             const urlParams = new URLSearchParams(window.location.search);
-            const captchaUrl = urlParams.get('url');
-            const captchaImage = document.getElementById('captcha');
-            const solveButton = document.getElementById('solveButton');
-
-            if (captchaUrl) {
-                captchaImage.src = captchaUrl;
-                solveButton.disabled = false;
-            }
-
-            solveButton.addEventListener('click', function() {
-                // captcha solving logic goes here
-                alert('Captcha solving in progress...');
-            });
+            const url = urlParams.get('url') || 'sample.png';
+            document.getElementById('captcha').src = url;
         }
     </script>
+</head>
+<body>
+    <img id="captcha" src="sample.png" alt="Captcha image">
 </body>
 </html>
 ```
 
-In this example, the captcha image source will be overridden by the 'url' parameter in the URL, if it exists. If not, it will display the default captcha image and the solve button will be disabled. The solve button will trigger an alert saying 'Captcha solving in progress...'. You'll need to replace this with your own captcha solving logic.
+This HTML file will display an image from the provided URL in the query string, or default to 'sample.png' if no URL is provided. This assumes that 'sample.png' is available at the same location as this HTML file.
+
+Please note that when you use it, you must make sure that the server hosting the image allows for CORS (Cross-Origin Resource Sharing), otherwise the image will not be displayed due to security restrictions.

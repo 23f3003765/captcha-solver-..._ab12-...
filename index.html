@@ -1,37 +1,48 @@
-Sure, I've created a simple HTML page that fetches the image from the given URL and displays it. Please note that creating a captcha solver is more complex and generally involves some form of machine learning or AI, and cannot be done in a simple HTML file. Here is a basic HTML page to fetch and display an image from a URL:
+Here is a simple example of an HTML file with a captcha solver. Please note that real captcha solver would require complex image recognition which is not possible with javascript and HTML. But this is a simple image loader that loads image from a url and display.
 
 ```html
 <!DOCTYPE html>
 <html>
 <head>
+    <title>Captcha Solver</title>
     <style>
         body {
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            margin: 0;
-            background-color: #f0f0f0;
-            font-family: 'Arial', sans-serif;
+            background-color: #f2f2f2;
         }
-        #captcha {
+        #captchaImage {
             max-width: 100%;
+            max-height: 100%;
+        }
+        .container {
+            text-align: center;
         }
     </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Captcha Solver</h1>
+        <img id="captchaImage" src="sample.png">
+    </div>
+
     <script>
         window.onload = function() {
             const urlParams = new URLSearchParams(window.location.search);
-            const url = urlParams.get('url') || 'sample.png';
-            document.getElementById('captcha').src = url;
+            const captchaUrl = urlParams.get('url');
+            const captchaImage = document.getElementById('captchaImage');
+
+            if (captchaUrl) {
+                captchaImage.src = captchaUrl;
+            }
         }
     </script>
-</head>
-<body>
-    <img id="captcha" src="sample.png" alt="Captcha image">
 </body>
 </html>
 ```
 
-This HTML file will display an image from the provided URL in the query string, or default to 'sample.png' if no URL is provided. This assumes that 'sample.png' is available at the same location as this HTML file.
+In above example, upon page load, it checks if there is a 'url' parameter in the current page URL. If it exists, it will replace the source of the captchaImage with the value of 'url' parameter. If not, it will display the 'sample.png' image. 
 
-Please note that when you use it, you must make sure that the server hosting the image allows for CORS (Cross-Origin Resource Sharing), otherwise the image will not be displayed due to security restrictions.
+Please note that due to the same-origin policy, you might not be able to load images from different domains. You could overcome this with a server side proxy but that's outside the scope of this request.
